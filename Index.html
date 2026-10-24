@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازی مار 🐍</title>
+<style>
+:root{--bg:#080f1e;--panel:#111c30;--border:#263650;--green:#65ff91;--red:#ff5268;--text:#f0f5ff;--muted:#9cacc6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at top,#152641 0%,var(--bg) 70%);color:var(--text);font-family:Tahoma,Vazirmatn,sans-serif}
+button{font-family:inherit;cursor:pointer;border:0;transition:.2s}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+.game-container{width:min(100%,560px);text-align:center}
+h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px);color:var(--green)}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.9}
+.score-board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.score-card{padding:13px;border-radius:14px;background:var(--panel);border:1px solid var(--border)}
+.score-label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+.score-value{font-size:24px;font-weight:bold;color:var(--green);direction:ltr}
+.canvas-wrapper{position:relative;overflow:hidden;width:100%;border:2px solid #263a52;border-radius:16px;background:#0b1525;box-shadow:0 15px 45px #0005}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;background:#07101de8;backdrop-filter:blur(5px)}
+.overlay.hidden{display:none}
+.overlay h2{margin:0 0 12px;font-size:27px;color:var(--green)}
+.overlay p{color:var(--muted);font-size:14px;line-height:2;max-width:330px}
+.final-score{color:var(--text);font-size:17px;line-height:2.2;margin:6px 0 15px}
+.primary-button{background:var(--green);color:#06140b;font-weight:bold;padding:13px 27px;border-radius:11px;font-size:15px}
+.primary-button:hover{background:#91ffaf;transform:translateY(-2px)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.secondary-button{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:10px 16px;border-radius:10px;font-size:13px}
+.secondary-button:hover{background:#1d2c44}
+.instructions{color:var(--muted);font-size:13px;line-height:2.2;margin-top:17px}
+.instructions strong{color:var(--text)}
+.touch-controls{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin:18px auto 0;direction:ltr;user-select:none}
+.touch-button{background:#182740;color:var(--green);border:1px solid var(--border);border-radius:10px;font-size:22px;touch-action:manipulation}
+.touch-button:active{background:#29425d}
+.up{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+@media(min-width:700px){.touch-controls{display:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main class="game-container">
+<h1>بازی مار 🐍</h1>
+<p class="subtitle">غذا بخور، بزرگ شو و رکوردت را بشکن!</p>
+<section class="score-board">
+<div class="score-card"><span class="score-label">امتیاز شما</span><span class="score-value" id="score">۰</span></div>
+<div class="score-card"><span class="score-label">بهترین رکورد</span><span class="score-value" id="bestScore">۰</span></div>
+</section>
+<div class="canvas-wrapper">
+<canvas id="gameCanvas" width="480" height="480" aria-label="صفحه بازی مار"></canvas>
+<section class="overlay" id="overlay">
+<h2 id="overlayTitle">آماده‌ای؟ 🐍</h2>
+<p id="overlayMessage">با خوردن غذا بزرگ شو و مراقب دیوارها و بدن خودت باش!</p>
+<div class="final-score" id="finalScore" hidden></div>
+<button class="primary-button" id="startButton">شروع بازی</button>
+</section>
+</div>
+<div class="controls">
+<button class="secondary-button" id="pauseButton">توقف بازی</button>
+<button class="secondary-button" id="soundButton">صدا: روشن 🔊</button>
+</div>
+<div class="touch-controls" aria-label="کنترل حرکت مار">
+<button class="touch-button up" data-direction="up" aria-label="حرکت به بالا">▲</button>
+<button class="touch-button left" data-direction="left" aria-label="حرکت به چپ">◀</button>
+<button class="touch-button down" data-direction="down" aria-label="حرکت به پایین">▼</button>
+<button class="touch-button right" data-direction="right" aria-label="حرکت به راست">▶</button>
+</div>
+<p class="instructions">با کلیدهای جهت‌دار یا <strong>W A S D</strong> حرکت کن.<br>برای توقف یا ادامه بازی، کلید <strong>Space</strong> را بزن.</p>
+</main>
+<script>
+"use strict";
+const CONFIG={canvasSize:480,cellSize:20,initialSpeed:140,minSpeed:65,speedStep:2,backgroundColor:"#0b1525",gridColor:"#17263b",snakeColor:"#65ff91",snakeHeadColor:"#b0ffc4",foodColor:"#ff5268"};
+const canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
+const scoreElement=document.getElementById("score"),bestScoreElement=document.getElementById("bestScore");
+const overlay=document.getElementById("overlay"),overlayTitle=document.getElementById("overlayTitle"),overlayMessage=document.getElementById("overlayMessage"),finalScoreElement=document.getElementById("finalScore");
+const startButton=document.getElementById("startButton"),pauseButton=document.getElementById("pauseButton"),soundButton=document.getElementById("soundButton");
+const GRID_SIZE=CONFIG.canvasSize/CONFIG.cellSize;
+let snake=[],food={x:0,y:0},direction={x:1,y:0},nextDirection={x:1,y:0};
+let score=0,bestScore=loadBestScore(),speed=CONFIG.initialSpeed,gameState="ready",lastMoveTime=0,animationId=null,soundEnabled=true,audioContext=null;
+function toPersianNumber(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)])}
+function loadBestScore(){try{return Number(localStorage.getItem("snakeBestScore"))||0}catch(e){return 0}}
+function saveBestScore(){try{localStorage.setItem("snakeBestScore",String(bestScore))}catch(e){}}
+function updateScoreBoard(){scoreElement.textContent=toPersianNumber(score);bestScoreElement.textContent=toPersianNumber(bestScore)}
+function resetSnake(){const c=Math.floor(GRID_SIZE/2);snake=[{x:c,y:c},{x:c-1,y:c},{x:c-2,y:c}];direction={x:1,y:0};nextDirection={x:1,y:0}}
+function spawnFood(){const free=[];for(let y=0;y<GRID_SIZE;y++)for(let x=0;x<GRID_SIZE;x++)if(!snake.some(s=>s.x===x&&s.y===y))free.push({x,y});if(!free.length){gameState="won";showOverlay("تبریک! 🏆","تمام صفحه را پر کردی. تو برنده شدی!");return}food=free[Math.floor(Math.random()*free.length)]}
+function startGame(){if(animationId!==null){cancelAnimationFrame(animationId);animationId=null}score=0;speed=CONFIG.initialSpeed;resetSnake();spawnFood();updateScoreBoard();if(gameState==="won"){draw();return}gameState="playing";lastMoveTime=0;overlay.classList.add("hidden");finalScoreElement.hidden=true;pauseButton.textContent="توقف بازی";animationId=requestAnimationFrame(gameLoop)}
+function showOverlay(title,message,buttonText="شروع بازی"){overlayTitle.textContent=title;overlayMessage.textContent=message;startButton.textContent=buttonText;overlay.classList.remove("hidden")}
+function togglePause(){if(gameState==="playing"){gameState="paused";showOverlay("بازی متوقف شد ⏸","برای ادامه، دکمه زیر یا کلید Space را بزن.","ادامه بازی");pauseButton.textContent="ادامه بازی"}else if(gameState==="paused"){gameState="playing";overlay.classList.add("hidden");pauseButton.textContent="توقف بازی";lastMoveTime=0;if(animationId===null)animationId=requestAnimationFrame(gameLoop)}}
+function changeDirection(d){if(gameState!=="playing")return;if(d.x===-direction.x&&d.y===-direction.y)return;nextDirection=d}
+document.addEventListener("keydown",e=>{const key=e.key.toLowerCase();const map={arrowup:{x:0,y:-1},w:{x:0,y:-1},arrowdown:{x:0,y:1},s:{x:0,y:1},arrowleft:{x:-1,y:0},a:{x:-1,y:0},arrowright:{x:1,y:0},d:{x:1,y:0}};if(key.startsWith("arrow")||key===" ")e.preventDefault();if(key===" "){if(gameState==="playing"||gameState==="paused")togglePause();return}if(map[key])changeDirection(map[key])});
+document.querySelectorAll(".touch-button").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};changeDirection(dirs[b.dataset.direction])}));
+function moveSnake(){direction={...nextDirection};const head={x:snake[0].x+direction.x,y:snake[0].y+direction.y};if(head.x<0||head.x>=GRID_SIZE||head.y<0||head.y>=GRID_SIZE){endGame();return}const ate=head.x===food.x&&head.y===food.y;const body=ate?snake:snake.slice(0,-1);if(body.some(s=>s.x===head.x&&s.y===head.y)){endGame();return}snake.unshift(head);if(ate){score+=10;speed=Math.max(CONFIG.minSpeed,CONFIG.initialSpeed-(score/10)*CONFIG.speedStep);if(score>bestScore){bestScore=score;saveBestScore()}updateScoreBoard();playSound("eat");spawnFood();if(gameState==="won"){draw();return}}else snake.pop()}
+function endGame(){gameState="over";if(score>bestScore){bestScore=score;saveBestScore()}updateScoreBoard();playSound("gameover");showOverlay("بازی تمام شد! 💥","این بار موفق نشدی، اما می‌توانی دوباره تلاش کنی.","بازی مجدد");finalScoreElement.hidden=false;finalScoreElement.innerHTML="امتیاز نهایی: "+toPersianNumber(score)+"<br>بهترین رکورد: "+toPersianNumber(bestScore);animationId=null}
+function drawGrid(){ctx.strokeStyle=CONFIG.gridColor;ctx.lineWidth=1;for(let i=0;i<=GRID_SIZE;i++){const p=i*CONFIG.cellSize;ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,CONFIG.canvasSize);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(CONFIG.canvasSize,p);ctx.stroke()}}
+function drawFood(){const s=CONFIG.cellSize,cx=food.x*s+s/2,cy=food.y*s+s/2;ctx.shadowColor=CONFIG.foodColor;ctx.shadowBlur=12;ctx.fillStyle=CONFIG.foodColor;ctx.beginPath();ctx.arc(cx,cy,s*.36,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#8cffad";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy-s*.3);ctx.lineTo(cx+s*.12,cy-s*.48);ctx.stroke()}
+function drawSnake(){const s=CONFIG.cellSize;snake.forEach((seg,i)=>{const p=i===0?2:2.5,x=seg.x*s+p,y=seg.y*s+p,d=s-p*2;ctx.fillStyle=i===0?CONFIG.snakeHeadColor:CONFIG.snakeColor;ctx.shadowColor=CONFIG.snakeColor;ctx.shadowBlur=i===0?10:3;ctx.beginPath();ctx.roundRect(x,y,d,d,i===0?7:5);ctx.fill();ctx.shadowBlur=0;if(i===0)drawSnakeEyes(seg)})}
+function drawSnakeEyes(head){const s=CONFIG.cellSize,cx=head.x*s+s/2,cy=head.y*s+s/2;let a,b;if(direction.x!==0){a={x:cx+direction.x*3,y:cy-4};b={x:cx+direction.x*3,y:cy+4}}else{a={x:cx-4,y:cy+direction.y*3};b={x:cx+4,y:cy+direction.y*3}}ctx.fillStyle="#092018";[a,b].forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill()})}
+function draw(){ctx.fillStyle=CONFIG.backgroundColor;ctx.fillRect(0,0,CONFIG.canvasSize,CONFIG.canvasSize);drawGrid();drawFood();drawSnake()}
+function gameLoop(t){animationId=null;if(gameState!=="playing")return;if(lastMoveTime===0)lastMoveTime=t;if(t-lastMoveTime>=speed){moveSnake();draw();lastMoveTime=t}if(gameState==="playing")animationId=requestAnimationFrame(gameLoop)}
+function playSound(type){if(!soundEnabled)return;try{if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=new AC()}if(audioContext.state==="suspended")audioContext.resume();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.connect(gain);gain.connect(audioContext.destination);const now=audioContext.currentTime;if(type==="eat"){osc.type="sine";osc.frequency.setValueAtTime(550,now);osc.frequency.exponentialRampToValueAtTime(900,now+.09);gain.gain.setValueAtTime(.15,now);gain.gain.exponentialRampToValueAtTime(.001,now+.13);osc.start(now);osc.stop(now+.13)}else{osc.type="triangle";osc.frequency.setValueAtTime(330,now);osc.frequency.exponentialRampToValueAtTime(90,now+.35);gain.gain.setValueAtTime(.18,now);gain.gain.exponentialRampToValueAtTime(.001,now+.38);osc.start(now);osc.stop(now+.38)}}catch(e){}}
+soundButton.addEventListener("click",()=>{soundEnabled=!soundEnabled;soundButton.textContent=soundEnabled?"صدا: روشن 🔊":"صدا: خاموش 🔇"});
+startButton.addEventListener("click",()=>{if(gameState==="paused")togglePause();else startGame()});
+pauseButton.addEventListener("click",()=>{if(gameState==="playing"||gameState==="paused")togglePause()});
+canvas.width=CONFIG.canvasSize;canvas.height=CONFIG.canvasSize;resetSnake();spawnFood();updateScoreBoard();draw();
+</script>
+</body>
+</html>
