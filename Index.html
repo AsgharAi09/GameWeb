@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#07111f;--panel:#111f32;--line:#2b4058;--text:#edf5ff;--muted:#aabbd0;--green:#70ffa0}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);overscroll-behavior:contain;font-family:'Vazirmatn','IRANSans','IRANSansX','Segoe UI',Tahoma,sans-serif}body{background:radial-gradient(ellipse at top,#18304a,#07111f 72%)}
-button,input,select,textarea{font-family:inherit}button{font:inherit;border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:var(--text);background:#1a2b43;cursor:pointer;transition:transform .15s ease,background .2s ease,box-shadow .2s ease,opacity .3s ease}button:active{transform:scale(.95)}button:hover{box-shadow:0 4px 16px #0004}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:#07150c;border-color:transparent;font-weight:bold}.secondary{background:#1a2b43}.app{width:100vw;min-height:100vh;min-height:100dvh;padding:12px;display:flex;flex-direction:column;align-items:center}#hud{width:min(100%,900px);flex-shrink:0;display:flex;flex-direction:column}#app>main{flex:1 1 auto;min-height:0}.app>header,.app>main,.app>footer{width:min(100%,900px)}header{text-align:center;margin:0 auto 6px;flex:0 0 auto}h1{font-size:clamp(22px,4vw,30px);color:var(--green);margin:4px 0}.muted{color:var(--muted);font-size:13px;line-height:1.8}.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:5px auto;flex:0 0 auto}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 13px;min-width:100px;text-align:center}.label{display:block;color:var(--muted);font-size:11px}.value{display:block;color:var(--green);font-size:19px;font-weight:bold}.screen{display:none;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}.screen.active{display:block;opacity:1;transform:translateY(0)}main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}main>.screen{width:100%;min-height:0}#gameScreen.active{display:flex;flex-direction:column;min-height:0}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center;transition:opacity .3s ease,transform .3s ease,border-color .2s ease}.card:hover{transform:translateY(-2px)}.card h3{margin:7px 0;font-size:15px}.card p{font-size:12px;color:var(--muted);line-height:1.8}.preview{width:100%;max-width:170px;aspect-ratio:1;display:block;margin:auto;border:1px solid var(--line);border-radius:10px}.toolbar,.back,.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.notice{color:#ffd88b;min-height:20px;font-size:12px;text-align:center}#canvas-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.board-wrap{display:flex;justify-content:center;align-items:center}.board{position:relative;width:min(95vw,95dvh);aspect-ratio:1;flex:0 1 auto;border:2px solid var(--line);border-radius:15px;overflow:hidden;background:#0b1525;box-shadow:0 10px 35px #0004}canvas#game{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}.overlay{position:absolute;inset:0;background:#06101de8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;opacity:1;transform:scale(1);transition:opacity .3s ease,transform .3s ease}.overlay.hidden{opacity:0;transform:scale(.98);pointer-events:none}.overlay h2{color:var(--green);margin:0 0 8px}.overlay p{color:var(--muted);font-size:13px;line-height:1.9;max-width:440px}.touch{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,40px);gap:5px;justify-content:center;direction:ltr;margin:10px auto}.touch button{padding:0;font-size:19px;touch-action:manipulation;color:var(--green)}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.help{text-align:center;color:var(--muted);font-size:12px;line-height:1.9}.hidden-el{display:none!important}footer{text-align:center;color:#71859f;font-size:11px;padding:7px 0;flex:0 0 auto}.status{font-size:11px;color:var(--green);min-height:20px}.small{width:100%;font-size:12px}.difficulty button,.time-choice button{min-width:100px}.social-links{display:flex;justify-content:center;gap:12px;margin-top:12px}.social-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#edf5ff;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:transform .15s ease,background .2s ease}.social-btn:hover{background:rgba(255,255,255,.16)}.social-btn:active{transform:scale(.92)}.pause-panel{display:flex;flex-direction:column;gap:10px;min-width:min(280px,90%);padding:18px;border:1px solid var(--line);border-radius:16px;background:#102238f2;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .28s ease,transform .28s ease}.pause-panel.visible{opacity:1;transform:translateY(0) scale(1)}.pause-panel button{width:100%}#pausePanel button.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);transform:scale(1.03)}
+button,input,select,textarea{font-family:inherit}button{font:inherit;border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:var(--text);background:#1a2b43;cursor:pointer;transition:transform .15s ease,background .2s ease,box-shadow .2s ease,opacity .3s ease}button:active{transform:scale(.95)}button:hover{box-shadow:0 4px 16px #0004}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:#07150c;border-color:transparent;font-weight:bold}.secondary{background:#1a2b43}.app{width:100vw;min-height:100vh;min-height:100dvh;padding:12px;display:flex;flex-direction:column;align-items:center}#hud{width:min(100%,900px);flex-shrink:0;display:flex;flex-direction:column}#app>main{flex:1 1 auto;min-height:0}.app>header,.app>main,.app>footer{width:min(100%,900px)}header{text-align:center;margin:0 auto 6px;flex:0 0 auto}h1{font-size:clamp(22px,4vw,30px);color:var(--green);margin:4px 0}.muted{color:var(--muted);font-size:13px;line-height:1.8}.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:5px auto;flex:0 0 auto}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 13px;min-width:100px;text-align:center}.label{display:block;color:var(--muted);font-size:11px}.value{display:block;color:var(--green);font-size:19px;font-weight:bold}.screen{display:none;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}.screen.active{display:block;opacity:1;transform:translateY(0)}main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}main>.screen{width:100%;min-height:0}#gameScreen.active{display:flex;flex-direction:column;min-height:0}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center;transition:opacity .3s ease,transform .3s ease,border-color .2s ease}.card:hover{transform:translateY(-2px)}.card h3{margin:7px 0;font-size:15px}.card p{font-size:12px;color:var(--muted);line-height:1.8}.preview{width:100%;max-width:170px;aspect-ratio:1;display:block;margin:auto;border:1px solid var(--line);border-radius:10px}.toolbar,.back,.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.notice{color:#ffd88b;min-height:20px;font-size:12px;text-align:center}#canvas-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.board-wrap{display:flex;justify-content:center;align-items:center}.board{position:relative;width:min(95vw,95dvh);aspect-ratio:1;flex:0 1 auto;border:2px solid var(--line);border-radius:15px;overflow:hidden;background:#0b1525;box-shadow:0 10px 35px #0004}canvas#game{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}.overlay{position:absolute;inset:0;background:#06101de8;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;opacity:1;transform:scale(1);transition:opacity .3s ease,transform .3s ease}.overlay.hidden{opacity:0;transform:scale(.98);pointer-events:none}.overlay h2{color:var(--green);margin:0 0 8px}.overlay p{color:var(--muted);font-size:13px;line-height:1.9;max-width:440px}.touch{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,40px);gap:5px;justify-content:center;direction:ltr;margin:10px auto}.touch button{padding:0;font-size:19px;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;color:var(--green)}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.help{text-align:center;color:var(--muted);font-size:12px;line-height:1.9}.hidden-el{display:none!important}footer{text-align:center;color:#71859f;font-size:11px;padding:7px 0;flex:0 0 auto}.status{font-size:11px;color:var(--green);min-height:20px}.small{width:100%;font-size:12px}.difficulty button,.time-choice button{min-width:100px}.social-links{display:flex;justify-content:center;gap:12px;margin-top:12px}.social-btn{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#edf5ff;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:transform .15s ease,background .2s ease}.social-btn:hover{background:rgba(255,255,255,.16)}.social-btn:active{transform:scale(.92)}.pause-panel{display:flex;flex-direction:column;gap:10px;min-width:min(280px,90%);padding:18px;border:1px solid var(--line);border-radius:16px;background:#102238f2;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .28s ease,transform .28s ease}.pause-panel.visible{opacity:1;transform:translateY(0) scale(1)}.pause-panel button{width:100%}#pausePanel button.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);transform:scale(1.03)}
 .map-card.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);border-color:#ffd54a;transform:translateY(-4px) scale(1.03);box-shadow:0 8px 24px rgba(255,213,74,.25)}
 .map-help-btn{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;border:1px solid #ffd54a;background:rgba(255,213,74,.15);color:#ffd54a;font-weight:bold;font-size:14px;padding:0;line-height:1;cursor:pointer;z-index:2}
 .map-help-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;animation:fadeIn .2s ease}
@@ -36,18 +36,73 @@ button,input,select,textarea{font-family:inherit}button{font:inherit;border:1px 
 #finalResult strong{color:#ffd54a}
 #stats .back button.highlighted,#shop .back button.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);border-color:#ffd54a;transform:scale(1.05);box-shadow:0 6px 20px rgba(255,213,74,.25)}
 #difficulty button.highlighted,#timeSelect button.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);border-color:#ffd54a;transform:scale(1.05);box-shadow:0 6px 20px rgba(255,213,74,.25)}
- .grape-timer{position:absolute;top:10px;right:10px;background:rgba(168,85,247,.85);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold;line-height:1.2;opacity:0;transform:scale(.7) translateY(-6px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.4)}.grape-timer.visible{opacity:1;transform:scale(1) translateY(0)}</style></head>
+ .grape-timer{position:absolute;top:10px;right:10px;background:rgba(168,85,247,.85);color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold;line-height:1.2;opacity:0;transform:scale(.7) translateY(-6px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.4)}.grape-timer.visible{opacity:1;transform:scale(1) translateY(0)}
+.profile-section{ margin: 12px 0; }
+.profile-card{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;max-width:720px;margin:0 auto}
+.profile-avatar{font-size:36px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:rgba(112,255,160,0.1);border-radius:50%;flex-shrink:0}
+.profile-info{flex:1;text-align:right;min-width:0}
+.profile-name{font-weight:bold;font-size:16px;color:var(--green);overflow-wrap:anywhere}
+.profile-date{font-size:11px;color:var(--muted);margin-top:4px}
+.section-title{text-align:center;color:var(--green);font-size:16px;margin:16px 0 8px;position:relative;display:inline-block;left:50%;transform:translateX(-50%)}
+.red-dot{display:inline-block;width:8px;height:8px;background:#ff3d2e;border-radius:50%;margin-right:6px;vertical-align:middle;animation:pulseDot 1.5s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;max-width:720px;margin:0 auto}
+.achievement-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .3s ease;position:relative;cursor:pointer}
+.achievement-card.locked{opacity:.5}
+.achievement-card.unlocked{border-color:var(--green);box-shadow:0 0 12px rgba(112,255,160,.2)}
+.achievement-card.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);transform:translateY(-3px) scale(1.03);box-shadow:0 8px 24px rgba(255,213,74,.25)}
+.achievement-icon{font-size:28px;margin-bottom:6px}
+.achievement-name{font-size:13px;font-weight:bold;margin-bottom:4px}
+.achievement-desc{font-size:11px;color:var(--muted);line-height:1.6}
+.achievement-reward{font-size:11px;color:#ffd54a;margin-top:6px;font-weight:bold}
+.achievement-claim-btn{margin-top:8px;width:100%;font-size:11px;padding:6px 8px;opacity:0;transform:scale(.85);transition:opacity .35s ease,transform .35s ease}
+.achievement-claim-btn.visible{opacity:1;transform:scale(1)}
+.achievement-card.unlocked .achievement-icon{filter:drop-shadow(0 0 6px #70ffa0)}
+.profile-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:250;padding:16px}
+.profile-modal-content{background:#102238;border:1px solid #2b4058;border-radius:16px;padding:20px;max-width:380px;width:100%;text-align:center}
+.profile-modal-content h2{color:#70ffa0;margin:0 0 16px}
+.profile-label{display:block;text-align:right;color:#aabbd0;font-size:12px;margin-bottom:6px}
+.profile-input{width:100%;padding:10px;border-radius:10px;border:1px solid #2b4058;background:#0b1525;color:#edf5ff;font-family:inherit;margin-bottom:12px}
+.avatar-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+.avatar-btn{font-size:20px;padding:8px 0;background:#1a2b43;border:1px solid #2b4058;border-radius:10px;cursor:pointer;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.avatar-btn.selected{border-color:#70ffa0;background:rgba(112,255,160,.15)}
+.avatar-btn.highlighted{outline:2px solid #ffd54a;transform:scale(1.05)}
+.profile-modal-buttons{display:flex;gap:8px;justify-content:center}
+#stats #profileEditBtn.highlighted,#stats .back button.highlighted{outline:2px solid #ffd54a;background:rgba(255,213,74,.15);border-color:#ffd54a;transform:scale(1.05);box-shadow:0 6px 20px rgba(255,213,74,.25)}
+@media(max-width:430px){.profile-card{gap:8px;padding:9px}.profile-avatar{width:46px;height:46px;font-size:30px}.profile-card #profileEditBtn{font-size:11px;padding:8px}}
+</style></head>
 <body><div id="app" class="app">
 <div id="hud"><header><h1>بازی مار 🐍</h1><div class="muted">مپت را انتخاب کن، سیب جمع کن و رکوردت را بالا ببر.</div></header>
 <div class="stats"><div class="stat"><span class="label">سیب‌های این دور</span><span class="value" id="score">۰</span></div><div class="stat"><span class="label">کیف پول 🍎</span><span class="value" id="wallet">۰</span></div><div class="stat"><span class="label">رکورد</span><span class="value" id="best">۰</span></div></div></div>
 <main>
-<section class="screen active" id="maps"><h2 class="center">انتخاب مپ</h2><p class="muted center">برای شروع، یکی از سه دنیای زیر را انتخاب کن.</p><div class="grid" id="mapCards"></div><div class="toolbar"><button id="shopOpen" class="secondary">🛍 فروشگاه اسکین</button><button id="music" class="secondary">🎵 موسیقی: روشن</button><button id="sfx" class="secondary">🔊 افکت: روشن</button><button id="statsOpen" class="secondary">📊 آمار</button></div></section>
+<section class="screen active" id="maps"><h2 class="center">انتخاب مپ</h2><p class="muted center">برای شروع، یکی از سه دنیای زیر را انتخاب کن.</p><div class="grid" id="mapCards"></div><div class="toolbar"><button id="shopOpen" class="secondary">🛍 فروشگاه اسکین</button><button id="music" class="secondary">🎵 موسیقی: روشن</button><button id="sfx" class="secondary">🔊 افکت: روشن</button><button id="statsOpen" class="secondary">👤 آمار و پروفایل</button></div></section>
 <section class="screen" id="difficulty"><h2 class="center">درجه سختی اقیانوس</h2><p class="muted center">سرعت مارهای ربات یکسان است؛ سختی فقط روی تصمیم‌گیری آن‌ها اثر می‌گذارد.</p><div class="choices difficulty"><button class="primary" data-difficulty="easy">آسان</button><button class="primary" data-difficulty="normal">متوسط</button><button class="primary" data-difficulty="hard">سخت</button></div><div class="back"><button class="secondary" data-goto="maps">بازگشت به انتخاب مپ</button></div></section>
 <section class="screen" id="timeSelect"><h2 class="center">مدت بازی اقیانوس</h2><p class="muted center">زمان دلخواه را انتخاب کن تا بازی شروع شود.</p><div class="choices time-choice"><button class="primary" data-time="45">۴۵ ثانیه</button><button class="primary" data-time="120">۲ دقیقه</button><button class="primary" data-time="300">۵ دقیقه</button></div><div class="back"><button class="secondary" data-goto="difficulty">بازگشت</button></div></section>
 <section class="screen" id="gameScreen"><div class="game-top-bar"><button class="secondary" id="pause">⏸ توقف</button></div><div id="canvas-wrap" class="board-wrap"><div class="board"><canvas id="game" width="560" height="560" aria-label="صفحه بازی مار"></canvas><div id="grapeTimer" class="grape-timer" aria-hidden="true"></div><div id="startHint" class="start-hint hidden-el">مار را حرکت دهید</div><div class="overlay" id="overlay"><h2 id="overlayTitle">آماده‌ای؟</h2><p id="overlayMsg">سیب جمع کن و از برخورد با دیوار و مارهای دیگر دوری کن.</p><div id="finalResult"></div><div id="pausePanel" class="pause-panel hidden-el"></div><div class="toolbar"><button class="primary" id="overlayButton">شروع بازی</button><button class="secondary hidden-el" id="overlayMenuButton">بازگشت به منو</button></div></div></div></div>
 <div class="toolbar"><button class="secondary" id="backMaps">🗺 انتخاب مپ</button></div><div class="touch"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div><p class="help">کنترل با جهت‌ها یا W A S D؛ موبایل: انگشت را روی زمین بازی بکش. Space برای توقف.</p></section>
 <section class="screen" id="shop"><h2 class="center">فروشگاه اسکین</h2><p class="muted center">اسکین‌ها را با سیب‌های کیف پولت بخر.</p><div id="shopNotice" class="notice"></div><div id="skins" class="grid"></div><div class="back"><button class="secondary" data-goto="maps">بازگشت</button></div></section>
-<section class="screen" id="stats"><h2 class="center">📊 آمار و پروفایل</h2><p class="muted center">مجموعه دستاوردهای تو از همه بازی‌ها.</p><div id="statsContent" class="stats-grid"></div><div class="back"><button class="secondary" data-goto="maps">بازگشت</button></div></section>
+<section class="screen" id="stats">
+  <h2 class="center">👤 آمار و پروفایل</h2>
+  <div class="profile-section">
+    <div class="profile-card">
+      <div class="profile-avatar" id="profileAvatar">🐍</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">مهمان</div>
+        <div class="profile-date" id="profileDate">—</div>
+      </div>
+      <button class="primary" id="profileEditBtn">ویرایش پروفایل</button>
+    </div>
+  </div>
+  <div class="achievements-section">
+    <h3 class="section-title" id="achievementsTitle">🏆 دستاوردها <span id="achievementsDot" class="red-dot hidden-el"></span></h3>
+    <div id="achievementsContent" class="achievements-grid"></div>
+  </div>
+  <div class="stats-section">
+    <h3 class="section-title">📈 آمار</h3>
+    <div id="statsContent" class="stats-grid"></div>
+  </div>
+  <div class="back"><button class="secondary" data-goto="maps">بازگشت به منو</button></div>
+</section>
 </main><footer>کاملاً آفلاین • بدون سرور یا اتصال شبکه • ذخیره‌سازی روی همین دستگاه
 <div class="social-links">
 <a href="https://t.me/lilasQarlil" target="_blank" rel="noopener" class="social-btn" aria-label="تلگرام" title="تلگرام"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a>
@@ -59,7 +114,7 @@ button,input,select,textarea{font-family:inherit}button{font:inherit;border:1px 
    برای تغییر اندازه مپ، تعداد سیب، سرعت، قیمت اسکین‌ها، رفتار ربات‌ها
    یا زمان‌ها، مقادیر همین بخش را ویرایش کن. هیچ کتابخانه‌ای لازم نیست. */
 const CONFIG={
- cell:20,baseStepMs:140,respawnMs:5000,swipeThreshold:30,
+ cell:20,baseStepMs:140,respawnMs:5000,swipeThreshold:20,
  pause:{countdownSeconds:2},
  // تنظیمات قدرت‌های اقیانوس، اندازه جنگل و لینک‌های پایین منو
  ocean:{moveIntervalMs:140,playersPerPower:3,bananaSpeed:1.25,magnetRadius:2,magnetDurationMs:7000,magnetAnimationMs:420,magnetCountPerPlayers:1,bananaCountPerPlayers:1,crownOffset:-.55},
@@ -68,7 +123,7 @@ const CONFIG={
  timerOptions:[45,120,300],
  skins:[
   {id:"classic",name:"مار سبز کلاسیک",price:0,body:"#65ff91",head:"#b0ffc4",effect:"glow"},{id:"blue",name:"مار آبی",price:15,body:"#38bdf8",head:"#b9ecff",effect:"glow"},{id:"orange",name:"مار نارنجی",price:25,body:"#fb923c",head:"#ffe0b5",effect:"glow"},{id:"purple",name:"مار بنفش",price:40,body:"#a78bfa",head:"#e4d9ff",effect:"glow"},{id:"gold",name:"مار طلایی",price:60,body:"#f5c542",head:"#fff0a6",effect:"glow"},{id:"ice",name:"مار یخی",price:100,body:"#67e8f9",head:"#e0fcff",effect:"ice"},{id:"galaxy",name:"مار کهکشانی",price:200,body:"#6554c0",head:"#c4b5fd",effect:"galaxy"},
-  {id:"rainbowSmooth",name:"مار رنگین‌کمانی",price:299,body:"#f0a8d8",head:"#fff0fa",effect:"rainbowSmooth"},
+  {id:"rainbowSmooth",name:"مار رنگین کمانی",price:299,body:"#f0a8d8",head:"#fff0fa",effect:"rainbowSmooth"},
   {id:"fireSmooth",name:"مار آتشین",price:359,body:"#ff8a1f",head:"#ffd447",effect:"fireSmooth"},
   {id:"monoSmooth",name:"مار آسمان ابری",price:429,body:"#87ceeb",head:"#4dabff",effect:"monoSmooth"},
   {id:"plasma",name:"مار پلاسمای نئون",price:499,body:"#00e5ff",head:"#b8fbff",effect:"plasma"}
@@ -81,22 +136,85 @@ const CONFIG={
  ],
  difficulty:{easy:{thinkEvery:650,appleBias:.35,avoidance:1},normal:{thinkEvery:420,appleBias:.75,avoidance:2},hard:{thinkEvery:260,appleBias:1,avoidance:4}},
  npcColors:{body:"#f5f7ff",head:"#ffffff"},trapCount:7,
- forestWalls:{top:true,bottom:true,left:true,right:true,extra:[]}
+ forestWalls:{top:true,bottom:true,left:true,right:true,extra:[]},
+ achievements:[
+  {id:"first_apple",icon:"🍎",name:"اولین قدم",desc:"۱ سیب جمع کن",reward:5},
+  {id:"apple_10",icon:"🍏",name:"سیب‌چین",desc:"۱۰ سیب در یک دور کلاسیک",reward:15},
+  {id:"apple_100",icon:"🍎",name:"سیب‌باز حرفه‌ای",desc:"۱۰۰ سیب کل",reward:30},
+  {id:"apple_500",icon:"🎯",name:"استاد باغ",desc:"۵۰۰ سیب کل",reward:80},
+  {id:"forest_30",icon:"🌲",name:"جنگل‌گرد",desc:"۳۰ ثانیه در جنگل زنده بمان",reward:20},
+  {id:"forest_120",icon:"🌳",name:"بقا در جنگل",desc:"۱۲۰ ثانیه در جنگل زنده بمان",reward:50},
+  {id:"ocean_win",icon:"👑",name:"پادشاه اقیانوس",desc:"یک بار در اقیانوس اول شو",reward:100},
+  {id:"all_maps",icon:"🗺",name:"سه‌گانه",desc:"در هر سه مپ بازی کن",reward:25},
+  {id:"grape_5",icon:"🍇",name:"پاور-آپ‌کار",desc:"۵ بار انگور بخور",reward:30},
+  {id:"skins_5",icon:"🐍",name:"کلکسیونر",desc:"۵ اسکین بخر",reward:60},
+  {id:"wallet_1000",icon:"💰",name:"میلیونر",desc:"۱۰۰۰ سیب در کیف پول",reward:200},
+  {id:"all_skins",icon:"💎",name:"اسطوره",desc:"همه اسکین‌های فروشگاه",reward:500}
+ ]
 };
-const SAVE_KEY="snakeAdventureSave_v2",DEFAULT_SAVE={apples:0,best:0,owned:["classic"],skin:"classic",music:true,sfx:true,topScores:{classic:[],forest:[],ocean:[]},stats:{totalApplesEver:0,totalRuns:0,totalPlaytimeMs:0,totalWinsOcean:0,totalDeathsClassic:0,bestForestSurvival:0,totalBananasEaten:0,totalMagnetsEaten:0}};
+const SAVE_KEY="snakeAdventureSave_v2",DEFAULT_SAVE={apples:0,best:0,owned:["classic"],skin:"classic",music:true,sfx:true,topScores:{classic:[],forest:[],ocean:[]},stats:{totalApplesEver:0,totalRuns:0,totalPlaytimeMs:0,totalWinsOcean:0,totalDeathsClassic:0,bestForestSurvival:0,totalBananasEaten:0,totalMagnetsEaten:0,totalGrapesEaten:0},achievements:{},claimedAchievements:{},profile:{nickname:"مهمان",avatar:"🐍",startedAt:0},seenAchievements:{},mapsPlayed:{}};
 const $=id=>document.getElementById(id),canvas=$("game"),ctx=canvas.getContext("2d");
 function fa(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d])}
-function loadSave(){try{const x={...DEFAULT_SAVE,...JSON.parse(localStorage.getItem(SAVE_KEY)||"{}")};if(!Array.isArray(x.owned))x.owned=["classic"];if(!x.owned.includes("classic"))x.owned.push("classic");if(!CONFIG.skins.some(s=>s.id===x.skin&&x.owned.includes(s.id)))x.skin="classic";x.apples=Math.max(0,Number(x.apples)||0);x.best=Math.max(0,Number(x.best)||0);if(!x.topScores||typeof x.topScores!=="object")x.topScores={};["classic","forest","ocean"].forEach(id=>{if(!Array.isArray(x.topScores[id]))x.topScores[id]=[];x.topScores[id]=x.topScores[id].filter(e=>e&&typeof e.score==="number").map(e=>({score:e.score,date:typeof e.date==="number"?e.date:0})).sort((a,b)=>b.score-a.score).slice(0,5)});x.stats={...DEFAULT_SAVE.stats,...(x.stats&&typeof x.stats==="object"?x.stats:{})};Object.keys(DEFAULT_SAVE.stats).forEach(k=>{x.stats[k]=Math.max(0,Number(x.stats[k])||0)});return x}catch(e){return {...DEFAULT_SAVE,owned:["classic"],topScores:{classic:[],forest:[],ocean:[]},stats:{...DEFAULT_SAVE.stats}}}}
+function loadSave(){try{const x={...DEFAULT_SAVE,...JSON.parse(localStorage.getItem(SAVE_KEY)||"{}")};if(!Array.isArray(x.owned))x.owned=["classic"];if(!x.owned.includes("classic"))x.owned.push("classic");if(!CONFIG.skins.some(s=>s.id===x.skin&&x.owned.includes(s.id)))x.skin="classic";x.apples=Math.max(0,Number(x.apples)||0);x.best=Math.max(0,Number(x.best)||0);if(!x.topScores||typeof x.topScores!=="object")x.topScores={};["classic","forest","ocean"].forEach(id=>{if(!Array.isArray(x.topScores[id]))x.topScores[id]=[];x.topScores[id]=x.topScores[id].filter(e=>e&&typeof e.score==="number").map(e=>({score:e.score,date:typeof e.date==="number"?e.date:0})).sort((a,b)=>b.score-a.score).slice(0,5)});x.stats={...DEFAULT_SAVE.stats,...(x.stats&&typeof x.stats==="object"?x.stats:{})};Object.keys(DEFAULT_SAVE.stats).forEach(k=>{x.stats[k]=Math.max(0,Number(x.stats[k])||0)});if(!x.achievements||typeof x.achievements!=="object"||Array.isArray(x.achievements))x.achievements={};if(!x.claimedAchievements||typeof x.claimedAchievements!=="object"||Array.isArray(x.claimedAchievements))x.claimedAchievements={};if(!x.seenAchievements||typeof x.seenAchievements!=="object"||Array.isArray(x.seenAchievements))x.seenAchievements={};if(!x.mapsPlayed||typeof x.mapsPlayed!=="object"||Array.isArray(x.mapsPlayed))x.mapsPlayed={};if(!x.profile||typeof x.profile!=="object"||Array.isArray(x.profile))x.profile={nickname:"مهمان",avatar:"🐍",startedAt:0};if(typeof x.profile.nickname!=="string")x.profile.nickname="مهمان";if(typeof x.profile.avatar!=="string")x.profile.avatar="🐍";x.profile.startedAt=Math.max(0,Number(x.profile.startedAt)||0);return x}catch(e){return {...DEFAULT_SAVE,owned:["classic"],topScores:{classic:[],forest:[],ocean:[]},stats:{...DEFAULT_SAVE.stats}}}}
 let save=loadSave(),map=CONFIG.maps[0],difficulty="normal",timerLength=0,timeLeft=0,score=0,state="ready",raf=null,lastFrame=0,accumulator=0,stepMs=CONFIG.baseStepMs;
 let player=null,npcs=[],foods=[],powerFoods=[],attractions=[],traps=[],ambientLeaves=[],audio=null,master=null,musicTimer=null,noteIndex=0,musicNodes=[];
 let forestStartedAt=0,forestSurvival=0,forestBest=Number(localStorage.getItem(CONFIG.forest.bestSurvivalKey)||0),forestWaiting=false,runStartedAt=0,runStartMs=0,runPlaytimeMs=0;
 let nextGrapeAt=0;
 const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,329.63,293.66];
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
+function unlockAchievement(id){
+ if(save.achievements[id])return;
+ const ach=CONFIG.achievements.find(a=>a.id===id);
+ if(!ach)return;
+ save.achievements[id]=true;
+ persist();
+ updateRedDots();
+}
+function claimAchievementReward(id){
+ if(!save.achievements[id])return;
+ if(save.claimedAchievements[id])return;
+ const ach=CONFIG.achievements.find(a=>a.id===id);
+ if(!ach)return;
+ save.claimedAchievements[id]=true;
+ save.apples+=ach.reward;
+ persist();
+ if(typeof hud==="function")hud();
+ const btn=document.querySelector(`[data-claim="${id}"]`);
+ if(btn){
+  btn.classList.remove("visible");
+  setTimeout(()=>{renderAchievements();attachStatsFocusInteractions();highlightStatsFocus()},360);
+ }else{renderAchievements();attachStatsFocusInteractions();highlightStatsFocus()}
+}
+function checkAchievements(){
+ const s=save.stats||{};
+ if((s.totalApplesEver||0)>=1)unlockAchievement("first_apple");
+ if((s.totalApplesEver||0)>=100)unlockAchievement("apple_100");
+ if((s.totalApplesEver||0)>=500)unlockAchievement("apple_500");
+ if(score>=10&&map.id==="classic")unlockAchievement("apple_10");
+ if(forestBest>=30||(s.bestForestSurvival||0)>=30)unlockAchievement("forest_30");
+ if(forestBest>=120||(s.bestForestSurvival||0)>=120)unlockAchievement("forest_120");
+ if(map.id==="ocean"&&(s.totalWinsOcean||0)>0)unlockAchievement("ocean_win");
+ if((s.totalGrapesEaten||0)>=5)unlockAchievement("grape_5");
+ if(save.owned.length>=5)unlockAchievement("skins_5");
+ if(save.apples>=1000)unlockAchievement("wallet_1000");
+ if(CONFIG.skins.every(sk=>save.owned.includes(sk.id)))unlockAchievement("all_skins");
+ if(Object.keys(save.mapsPlayed||{}).length>=3)unlockAchievement("all_maps");
+}
+function updateRedDots(){
+ const unseenAch=CONFIG.achievements.some(a=>save.achievements[a.id]&&!save.seenAchievements[a.id]);
+ const statsBtn=$("statsOpen"),titleDot=$("achievementsDot");
+ if(statsBtn){let dot=statsBtn.querySelector(".red-dot");if(unseenAch&&!dot){dot=document.createElement("span");dot.className="red-dot";statsBtn.appendChild(dot)}else if(!unseenAch&&dot)dot.remove()}
+ if(titleDot)titleDot.classList.toggle("hidden-el",!unseenAch);
+}
+function markAchievementsSeen(){
+ CONFIG.achievements.forEach(a=>{if(save.achievements[a.id])save.seenAchievements[a.id]=true});
+ persist();updateRedDots();
+}
+
 function addTopScore(mapId,score){if(!save.topScores[mapId])save.topScores[mapId]=[];const entry={score:Number(score)||0,date:Date.now()};save.topScores[mapId].push(entry);save.topScores[mapId].sort((a,b)=>b.score-a.score);save.topScores[mapId]=save.topScores[mapId].slice(0,5);persist()}
 function syncTimerTab(){const stats=document.querySelector(".stats"),active=$("gameScreen").classList.contains("active");let tab=$("timerStat"),forest=$("forestTimerStat");const oceanOn=map.id==="ocean"&&active,forestOn=map.id==="forest"&&active;if(oceanOn&&!tab){tab=document.createElement("div");tab.className="stat";tab.id="timerStat";tab.innerHTML="<span class=\"label\">زمان</span><span class=\"value\" id=\"timer\">∞</span>";stats.append(tab)}else if(!oceanOn&&tab)tab.remove();if(forestOn&&!forest){forest=document.createElement("div");forest.className="stat";forest.id="forestTimerStat";forest.innerHTML="<span class=\"label\">زمان بقا</span><span class=\"value\" id=\"forestTimer\">۰ ثانیه</span>";stats.append(forest)}else if(!forestOn&&forest)forest.remove()}
 function hud(){$("score").textContent=fa(score);$("wallet").textContent="🍎 "+fa(save.apples);$("best").textContent=fa(save.best);$("music").textContent=save.music?"🎵 موسیقی: روشن":"🎵 موسیقی: خاموش";$("sfx").textContent=save.sfx?"🔊 افکت: روشن":"🔇 افکت: خاموش";syncTimerTab();const timer=$("timer");if(timer)timer.textContent=timerLength?fa(Math.ceil(timeLeft/1000))+" ث":"∞";const ft=$("forestTimer");if(ft)ft.textContent=fa(forestSurvival)+" ثانیه"}
-let previousScreenId="maps";function showScreen(id){const current=document.querySelector(".screen.active");if(id==="shop"&&current&&current.id!=="shop")previousScreenId=current.id;document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");syncTimerTab();if(id==="maps"){renderMaps();highlightMapCard();attachMapToolbarInteractions()}if(id==="shop"){renderSkins();attachShopBackInteractions()}if(id==="stats"){renderStats();statsBackFocused=false;highlightStatsBack();attachStatsBackInteractions()}if(id==="difficulty"){difficultyIndex=0;highlightDifficulty();attachDifficultyInteractions()}if(id==="timeSelect"){timeSelectIndex=0;highlightTimeSelect();attachTimeSelectInteractions()}if(id==="gameScreen"){hud();draw(1)}}
+let previousScreenId="maps";function showScreen(id){const current=document.querySelector(".screen.active");if(id==="shop"&&current&&current.id!=="shop")previousScreenId=current.id;document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");syncTimerTab();if(id==="maps"){renderMaps();highlightMapCard();attachMapToolbarInteractions();updateRedDots()}if(id==="shop"){renderSkins();attachShopBackInteractions()}if(id==="stats"){renderProfile();renderAchievements();renderStats();statsBackFocused=false;statsFocusIndex=0;attachStatsFocusInteractions();highlightStatsFocus();setTimeout(()=>{if($("stats").classList.contains("active"))markAchievementsSeen()},1500)}if(id==="difficulty"){difficultyIndex=0;highlightDifficulty();attachDifficultyInteractions()}if(id==="timeSelect"){timeSelectIndex=0;highlightTimeSelect();attachTimeSelectInteractions()}if(id==="gameScreen"){hud();draw(1)}}
 function cellSize(){return canvas.width/map.cols}function rand(n){return Math.floor(Math.random()*n)}
 function same(a,b){return a.x===b.x&&a.y===b.y}
 // خانه‌های درخت جنگل بخشی از دیوار هستند و برای مار و سیب قابل استفاده نیستند.
@@ -112,7 +230,7 @@ function resetRun(){score=0;timeLeft=timerLength*1000;stepMs=map.id==="ocean"?CO
 function keepFoods(){const target=map.id==="ocean"?Math.max(map.apples,(map.npcs+1)*2):map.apples;let guard=0;while(foods.length<target&&guard++<map.cols*map.rows){const p=freeCell();if(!foods.some(f=>same(f,p))&&!powerFoods.some(f=>same(f,p)))foods.push({...p,type:"apple"});else break}}
 function keepPowerFoods(){if(map.id!=="ocean")return;const players=map.npcs+1,bananaTarget=Math.ceil(players/CONFIG.ocean.playersPerPower),magnetTarget=Math.ceil(players/CONFIG.ocean.magnetCountPerPlayers/3);for(const [type,target] of [["banana",bananaTarget],["magnet",magnetTarget]]){let guard=0;while(powerFoods.filter(f=>f.type===type).length<target&&guard++<map.cols*map.rows){const p=freeCell();if(!foods.some(f=>same(f,p))&&!powerFoods.some(f=>same(f,p)))powerFoods.push({...p,type});else break}}}
 function skin(){return CONFIG.skins.find(s=>s.id===save.skin)||CONFIG.skins[0]}
-function startRun(){stopLoop();resetRun();nextGrapeAt=performance.now()+CONFIG.grape.firstSpawnDelayMs;save.stats.totalRuns=(save.stats.totalRuns||0)+1;persist();runStartMs=performance.now();runPlaytimeMs=0;state="playing";$ ("backMaps").classList.add("hidden-el");$("overlayButton").classList.remove("hidden-el");$("pausePanel").classList.add("hidden-el");$("pausePanel").classList.remove("visible");hideOverlay();$("overlayMenuButton").classList.remove("hidden-el");$("overlayButton").textContent="بازی مجدد";$("startHint").classList.toggle("hidden-el",!forestWaiting);$("startHint").classList.remove("gone");showScreen("gameScreen");hud();lastFrame=0;accumulator=0;raf=requestAnimationFrame(loop);if(save.music)startMusic()}
+function startRun(){stopLoop();resetRun();nextGrapeAt=performance.now()+CONFIG.grape.firstSpawnDelayMs;save.stats.totalRuns=(save.stats.totalRuns||0)+1;save.mapsPlayed[map.id]=true;if(!save.profile.startedAt)save.profile.startedAt=Date.now();persist();checkAchievements();runStartMs=performance.now();runPlaytimeMs=0;state="playing";$ ("backMaps").classList.add("hidden-el");$("overlayButton").classList.remove("hidden-el");$("pausePanel").classList.add("hidden-el");$("pausePanel").classList.remove("visible");hideOverlay();$("overlayMenuButton").classList.remove("hidden-el");$("overlayButton").textContent="بازی مجدد";$("startHint").classList.toggle("hidden-el",!forestWaiting);$("startHint").classList.remove("gone");showScreen("gameScreen");hud();lastFrame=0;accumulator=0;raf=requestAnimationFrame(loop);if(save.music)startMusic()}
 function stopLoop(){if(raf!==null)cancelAnimationFrame(raf);raf=null}
 function showOverlay(title,msg,buttonText="شروع دوباره",result="",showMenu=false){ $("overlayButton").classList.remove("hidden-el");$("overlayTitle").textContent=title;$("overlayMsg").textContent=msg;$("overlayButton").textContent=buttonText;$("finalResult").innerHTML=result;$("overlayMenuButton").classList.toggle("hidden-el",!showMenu);$("overlay").classList.remove("hidden");endButtonsIndex=0;highlightEndButton();setTimeout(()=>{const btns=getEndButtons();btns.forEach((b,i)=>{if(b.dataset.listenerAttached)return;b.dataset.listenerAttached="1";b.addEventListener("mouseenter",()=>{endButtonsIndex=i;highlightEndButton()});b.addEventListener("touchend",e=>{e.preventDefault();if(endButtonsIndex===i){b.click()}else{endButtonsIndex=i;highlightEndButton()}},{passive:false})});endButtonsIndex=0;highlightEndButton()},50) }
 function hideOverlay(){$("overlay").classList.add("hidden")}
@@ -143,6 +261,7 @@ function endGame(reason){
   if(seconds>(save.stats.bestForestSurvival||0))save.stats.bestForestSurvival=seconds;
  }
  addTopScore(map.id,score);
+ checkAchievements();
  state=reason==="time"?"won":"over";stopLoop();stopMusic();save.best=Math.max(save.best,score);persist();hud();if(reason!=="time")sound("over");
  let result="";
  if(map.id==="ocean"&&reason==="time"){
@@ -172,11 +291,11 @@ function updateParticles(delta){
 function drawParticles(){
  particles.forEach(p=>{ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);ctx.fill();ctx.restore()});
 }
-function nextMove(s){if(!s.alive)return;s.prevBody=s.body.map(p=>({...p}));const old={...s.body[0]};s.dir={...s.next};const h={x:old.x+s.dir.x,y:old.y+s.dir.y};s.prevHead=old;if(h.x<0||h.y<0||h.x>=map.cols||h.y>=map.rows||isBlockedCell(h.x,h.y)){kill(s);return}if(traps.some(t=>same(t,h))){kill(s);return}const apple=foods.findIndex(f=>same(f,h));const ownBody=s.body.slice(0,-1);if(ownBody.some(p=>same(p,h))){kill(s);return}s.body.unshift(h);if(apple<0){if(s.growPending>0)s.growPending--;else s.body.pop()}else{foods.splice(apple,1);s.apples++;if(!s.firstAppleAt)s.firstAppleAt=performance.now();if(s.isPlayer){const mult=performance.now()<s.grapeUntil?CONFIG.grape.scoreMultiplier:1;score+=mult;save.apples+=mult;save.stats.totalApplesEver=(save.stats.totalApplesEver||0)+1;save.best=Math.max(save.best,score);persist();hud();sound("eat");const cell=cellSize();spawnParticles((h.x+.5)*cell,(h.y+.5)*cell,"#ff5268",14,3)}keepFoods()}{const powerIndex=powerFoods.findIndex(f=>same(f,h));if(powerIndex>=0){const power=powerFoods.splice(powerIndex,1)[0];if(power.type==="grape"&&s.isPlayer&&map.id!=="ocean"){s.grapeUntil=performance.now()+CONFIG.grape.durationMs}else if(map.id==="ocean"&&power.type==="banana"){s.speedBoost=Math.min(1.25,CONFIG.ocean.bananaSpeed);if(s.isPlayer){save.stats.totalBananasEaten=(save.stats.totalBananasEaten||0)+1;persist()}}else if(map.id==="ocean"&&power.type==="magnet"){s.magnetUntil=performance.now()+CONFIG.ocean.magnetDurationMs;if(s.isPlayer){save.stats.totalMagnetsEaten=(save.stats.totalMagnetsEaten||0)+1;persist()}attractNearby(s)}if(map.id==="ocean")keepPowerFoods()}}}
+function nextMove(s){if(!s.alive)return;s.prevBody=s.body.map(p=>({...p}));const old={...s.body[0]};s.dir={...s.next};const h={x:old.x+s.dir.x,y:old.y+s.dir.y};s.prevHead=old;if(h.x<0||h.y<0||h.x>=map.cols||h.y>=map.rows||isBlockedCell(h.x,h.y)){kill(s);return}if(traps.some(t=>same(t,h))){kill(s);return}const apple=foods.findIndex(f=>same(f,h));const ownBody=s.body.slice(0,-1);if(ownBody.some(p=>same(p,h))){kill(s);return}s.body.unshift(h);if(apple<0){if(s.growPending>0)s.growPending--;else s.body.pop()}else{foods.splice(apple,1);s.apples++;if(!s.firstAppleAt)s.firstAppleAt=performance.now();if(s.isPlayer){const mult=performance.now()<s.grapeUntil?CONFIG.grape.scoreMultiplier:1;score+=mult;save.apples+=mult;save.stats.totalApplesEver=(save.stats.totalApplesEver||0)+1;save.best=Math.max(save.best,score);persist();hud();checkAchievements();sound("eat");const cell=cellSize();spawnParticles((h.x+.5)*cell,(h.y+.5)*cell,"#ff5268",14,3)}keepFoods()}{const powerIndex=powerFoods.findIndex(f=>same(f,h));if(powerIndex>=0){const power=powerFoods.splice(powerIndex,1)[0];if(power.type==="grape"&&s.isPlayer&&map.id!=="ocean"){s.grapeUntil=performance.now()+CONFIG.grape.durationMs;save.stats.totalGrapesEaten=(save.stats.totalGrapesEaten||0)+1;persist();checkAchievements()}else if(map.id==="ocean"&&power.type==="banana"){s.speedBoost=Math.min(1.25,CONFIG.ocean.bananaSpeed);if(s.isPlayer){save.stats.totalBananasEaten=(save.stats.totalBananasEaten||0)+1;persist()}}else if(map.id==="ocean"&&power.type==="magnet"){s.magnetUntil=performance.now()+CONFIG.ocean.magnetDurationMs;if(s.isPlayer){save.stats.totalMagnetsEaten=(save.stats.totalMagnetsEaten||0)+1;persist()}attractNearby(s)}if(map.id==="ocean")keepPowerFoods()}}}
 function kill(s){if(!s.alive||state!=="playing")return;s.alive=false;s.respawnAt=performance.now()+CONFIG.respawnMs;s.deadSpot={...s.body[0]};s.deathParticlesAt=performance.now();const deadBody=s.prevBody||[];const cell=cellSize();const color=s.isPlayer?s.color:"#f5f7ff";deadBody.forEach(seg=>{spawnParticles((seg.x+.5)*cell,(seg.y+.5)*cell,color,3,2)});if(s.isPlayer){deadBody.forEach(seg=>{spawnParticles((seg.x+.5)*cell,(seg.y+.5)*cell,color,6,3.5)})}s.body=[];s.speedBoost=1;s.magnetUntil=0;s.grapeUntil=0;s.moveCredit=0;sound("over");if(s.isPlayer){shakeUntil=performance.now()+300;shakeIntensity=6}if(s.isPlayer&&map.id!=="ocean")endGame("death")}
 function respawn(s){let p;if(s.isPlayer)p={x:Math.floor(map.cols/2),y:Math.floor(map.rows/2)};else{const i=npcs.indexOf(s);p={x:i%2?map.cols-3:2,y:i>1?map.rows-3:2}}if(occupied(p.x,p.y,true)||isBlockedCell(p.x-1,p.y)||isBlockedCell(p.x-2,p.y)||occupied(p.x-1,p.y)||occupied(p.x-2,p.y))p=freeCell();s.body=[p,{x:p.x-1,y:p.y},{x:p.x-2,y:p.y}];s.dir={x:1,y:0};s.next={x:1,y:0};s.prevHead={...p};s.alive=true;s.respawnAt=0;s.speedBoost=1;s.magnetUntil=0;s.grapeUntil=0;s.moveCredit=0;s.moveAccumulator=0;s.prevBody=s.body.map(p=>({...p}));s.firstAppleAt=0;s.growPending=0}
 function attractNearby(s){const head=s.body[0],radius=CONFIG.ocean.magnetRadius;for(const list of [foods,powerFoods]){for(let i=list.length-1;i>=0;i--){const f=list[i];if(Math.abs(f.x-head.x)+Math.abs(f.y-head.y)<=radius){attractions.push({x:f.x,y:f.y,target:s,started:performance.now(),duration:CONFIG.ocean.magnetAnimationMs,kind:f.type||"apple"});list.splice(i,1)}}}}
-function processAttractions(now){for(let i=attractions.length-1;i>=0;i--){const a=attractions[i];if(now-a.started<a.duration)continue;const s=a.target;if(s&&s.alive){if(a.kind==="apple"){s.apples++;s.growPending=(s.growPending||0)+1;if(s.isPlayer){score++;save.apples++;save.stats.totalApplesEver=(save.stats.totalApplesEver||0)+1;save.best=Math.max(save.best,score);persist();hud();sound("eat");const cell=cellSize();spawnParticles((a.x+.5)*cell,(a.y+.5)*cell,"#ff5268",10,2.5)}}else if(a.kind==="banana"){s.speedBoost=Math.min(1.25,CONFIG.ocean.bananaSpeed);if(s.isPlayer){save.stats.totalBananasEaten=(save.stats.totalBananasEaten||0)+1;persist()}}else if(a.kind==="magnet"){s.magnetUntil=performance.now()+CONFIG.ocean.magnetDurationMs;if(s.isPlayer){save.stats.totalMagnetsEaten=(save.stats.totalMagnetsEaten||0)+1;persist()}}}attractions.splice(i,1)}}
+function processAttractions(now){for(let i=attractions.length-1;i>=0;i--){const a=attractions[i];if(now-a.started<a.duration)continue;const s=a.target;if(s&&s.alive){if(a.kind==="apple"){s.apples++;s.growPending=(s.growPending||0)+1;if(s.isPlayer){score++;save.apples++;save.stats.totalApplesEver=(save.stats.totalApplesEver||0)+1;save.best=Math.max(save.best,score);persist();hud();checkAchievements();sound("eat");const cell=cellSize();spawnParticles((a.x+.5)*cell,(a.y+.5)*cell,"#ff5268",10,2.5)}}else if(a.kind==="banana"){s.speedBoost=Math.min(1.25,CONFIG.ocean.bananaSpeed);if(s.isPlayer){save.stats.totalBananasEaten=(save.stats.totalBananasEaten||0)+1;persist()}}else if(a.kind==="magnet"){s.magnetUntil=performance.now()+CONFIG.ocean.magnetDurationMs;if(s.isPlayer){save.stats.totalMagnetsEaten=(save.stats.totalMagnetsEaten||0)+1;persist()}}}attractions.splice(i,1)}}
 
 function npcThink(n,now){if(map.id!=="ocean"||!n.alive||now<n.thinkAt)return;const level=CONFIG.difficulty[difficulty];n.thinkAt=now+level.thinkEvery;const head=n.body[0],opts=[{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}].filter(d=>!(d.x===-n.dir.x&&d.y===-n.dir.y));const targets=[...foods.map(f=>({...f,type:"apple"})),...powerFoods];let best=null,bestVal=Infinity;for(const d of opts){const p={x:head.x+d.x,y:head.y+d.y};if(p.x<1||p.y<1||p.x>=map.cols-1||p.y>=map.rows-1||traps.some(t=>same(t,p))||isBlockedCell(p.x,p.y))continue;let danger=false;for(const other of [player,...npcs])if(other&&other.alive&&other!==n&&other.body.some((q,i)=>Math.abs(q.x-p.x)+Math.abs(q.y-p.y)<=level.avoidance+(difficulty==="hard"?1:0)))danger=true;if(n.body.slice(0,-1).some(q=>same(q,p)))danger=true;if(danger)continue;let val=Math.random()*(difficulty==="easy"?2.2:.35);let nearest=null,dist=Infinity;for(const f of targets){const dd=Math.abs(f.x-p.x)+Math.abs(f.y-p.y);if(dd<dist){dist=dd;nearest=f}}if(nearest){let priority=nearest.type==="apple"?1:nearest.type==="banana"?(difficulty==="hard"?2.8:difficulty==="normal"?1.5:.65):(difficulty==="hard"?2.5:difficulty==="normal"?1.2:.5);if(difficulty==="easy"&&Math.random()<.28)priority=0;val+=(dist/(priority||.4))*(difficulty==="easy"?.75:1)}if(difficulty!=="easy"){for(const other of [player,...npcs])if(other&&other.alive&&other!==n){const q=other.body[0],dd=Math.abs(q.x-p.x)+Math.abs(q.y-p.y);if(dd<4)val+=(4-dd)*(difficulty==="hard"?3.4:2)}}if(val<bestVal){bestVal=val;best=d}}if(best)n.next=best;else{const safe=opts.find(d=>{const p={x:head.x+d.x,y:head.y+d.y};return p.x>0&&p.y>0&&p.x<map.cols-1&&p.y<map.rows-1&&!traps.some(t=>same(t,p))});if(safe)n.next=safe}}
 function collisions(){const alive=[player,...npcs].filter(s=>s&&s.alive),dead=new Set();if(map.id==="ocean"){for(const a of alive){const h=a.body[0];for(const b of alive){if(a===b)continue;if(same(h,b.body[0])){dead.add(a);dead.add(b)}else if(b.body.slice(1).some(p=>same(p,h)))dead.add(a)}}}else{for(const a of alive){const h=a.body[0];if(a.body.slice(1).some(p=>same(p,h)))dead.add(a);for(const b of alive){if(a===b)continue;if(b.body.some(p=>same(p,h)))dead.add(a)}}}dead.forEach(kill)}
@@ -254,6 +373,45 @@ function draw(alpha=1){if(!ctx)return;let shakeX=0,shakeY=0;if(performance.now()
   ctx.restore();
 });drawFood();if(player)drawSnake(player,alpha);npcs.forEach(n=>drawSnake(n,alpha));drawParticles();if(shakeIntensity>0)ctx.restore();if(state!=="playing"&&particles.length){requestAnimationFrame(()=>{updateParticles(16.67);draw(1)})}}
 function previewMap(c,m){const x=c.getContext("2d"),old=map;map=m;x.fillStyle=m.bg;x.fillRect(0,0,c.width,c.height);const cell=c.width/m.cols;if(m.type==="classic"){x.strokeStyle="#1c2c40";for(let i=0;i<c.width;i+=Math.max(4,cell)){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(c.width,i);x.stroke()}}else if(m.type==="forest"){for(let i=0;i<8;i++)tree(x,i*c.width/7,c.height*.15,cell*2);for(let i=0;i<8;i++)tree(x,i*c.width/7,c.height*.86,cell*2)}else{for(let i=0;i<10;i++)seaweed(x,i*c.width/9,c.height*.1,cell*2);x.strokeStyle="#3c8299";for(let y=8;y<c.height;y+=15){x.beginPath();x.moveTo(0,y);x.quadraticCurveTo(c.width/2,y-5,c.width,y);x.stroke()}}x.fillStyle="#70ffa0";x.fillRect(c.width*.42,c.height*.45,cell*1.4,cell*1.4);x.fillStyle="#ff5268";x.beginPath();x.arc(c.width*.7,c.height*.65,Math.max(3,cell*.6),0,7);x.fill();map=old}
+function renderProfile(){
+ const p=save.profile||{},avatarEl=$("profileAvatar"),nameEl=$("profileName"),dateEl=$("profileDate");
+ if(avatarEl)avatarEl.textContent=p.avatar||"🐍";
+ if(nameEl)nameEl.textContent=p.nickname||"مهمان";
+ if(dateEl){if(p.startedAt){const d=new Date(p.startedAt);dateEl.textContent="شروع: "+fa(d.getFullYear())+"/"+fa(d.getMonth()+1)+"/"+fa(d.getDate())}else dateEl.textContent=""}
+}
+function renderAchievements(){
+ const el=$("achievementsContent");if(!el)return;el.innerHTML="";
+ CONFIG.achievements.forEach(a=>{
+  const unlocked=!!save.achievements[a.id],claimed=!!save.claimedAchievements[a.id],card=document.createElement("div");
+  card.className="achievement-card "+(unlocked?"unlocked":"locked");
+  card.dataset.achievementId=a.id;
+  let rewardHtml="";
+  if(unlocked&&!claimed){
+   rewardHtml=`<button class="primary achievement-claim-btn" data-claim="${a.id}">🎁 دریافت هدیه (${fa(a.reward)} سیب)</button>`;
+  }else if(unlocked&&claimed){
+   rewardHtml=`<div class="achievement-reward">✅ دریافت شد</div>`;
+  }else{
+   rewardHtml=`<div class="achievement-reward">🎁 ${fa(a.reward)} سیب</div>`;
+  }
+  card.innerHTML=`
+   <div class="achievement-icon">${unlocked?a.icon:"🔒"}</div>
+   <div class="achievement-name">${a.name}</div>
+   <div class="achievement-desc">${a.desc}</div>
+   ${rewardHtml}
+  `;
+  el.appendChild(card);
+ });
+ el.querySelectorAll("[data-claim]").forEach(btn=>{
+  btn.addEventListener("click",e=>{
+   e.stopPropagation();
+   claimAchievementReward(btn.dataset.claim);
+  });
+ });
+ el.querySelectorAll(".achievement-claim-btn").forEach(btn=>{
+  requestAnimationFrame(()=>btn.classList.add("visible"));
+ });
+ updateRedDots();
+}
 function renderStats(){
  const el=$("statsContent");if(!el)return;const s=save.stats||{};const totalMin=Math.floor((s.totalPlaytimeMs||0)/60000);const totalSec=Math.floor(((s.totalPlaytimeMs||0)%60000)/1000);
  el.innerHTML=`
@@ -268,8 +426,33 @@ function renderStats(){
 function showMapHelp(m){const overlay=document.createElement("div");overlay.className="map-help-modal";const content=document.createElement("div");content.className="map-help-content";const title=document.createElement("h2");title.textContent=m.name;const desc=document.createElement("p");desc.textContent=m.desc;const close=document.createElement("button");close.className="primary";close.textContent="بستن";close.onclick=()=>overlay.remove();content.append(title,desc,close);content.addEventListener("click",e=>e.stopPropagation());overlay.addEventListener("click",()=>overlay.remove());overlay.append(content);document.body.append(overlay)}
 function getMapToolbarButtons(){return Array.from(document.querySelectorAll("#maps .toolbar button"))}
 function attachMapToolbarInteractions(){getMapToolbarButtons().forEach((btn,i)=>{if(btn.dataset.mapHoverAttached)return;btn.dataset.mapHoverAttached="1";btn.addEventListener("mouseenter",()=>{mapRow=1;toolbarIndex=i;highlightMapFocus()});btn.addEventListener("touchend",e=>{e.preventDefault();if(mapRow===1&&toolbarIndex===i){btn.click()}else{mapRow=1;toolbarIndex=i;highlightMapFocus()}},{passive:false})})}
-function highlightStatsBack(){const backBtn=document.querySelector("#stats .back button");if(backBtn)backBtn.classList.toggle("highlighted",statsBackFocused)}
-function attachStatsBackInteractions(){const backBtn=document.querySelector("#stats .back button");if(!backBtn||backBtn.dataset.statsNavAttached)return;backBtn.dataset.statsNavAttached="1";backBtn.addEventListener("mouseenter",()=>{statsBackFocused=true;highlightStatsBack()});backBtn.addEventListener("touchend",e=>{e.preventDefault();if(statsBackFocused)backBtn.click();else{statsBackFocused=true;highlightStatsBack()}},{passive:false})}
+let statsFocusIndex=0;
+function getStatsFocusItems(){const edit=$("profileEditBtn"),cards=Array.from(document.querySelectorAll("#achievementsContent .achievement-card")),back=document.querySelector("#stats .back button");return [edit,...cards,back].filter(Boolean)}
+function highlightStatsFocus(){const items=getStatsFocusItems();items.forEach((el,i)=>el.classList.toggle("highlighted",i===statsFocusIndex));statsBackFocused=items[statsFocusIndex]===document.querySelector("#stats .back button")}
+function attachStatsFocusInteractions(){
+ getStatsFocusItems().forEach((item,i)=>{
+  if(item.dataset.statsFocusAttached)return;item.dataset.statsFocusAttached="1";
+  item.addEventListener("mouseenter",()=>{statsFocusIndex=getStatsFocusItems().indexOf(item);highlightStatsFocus()});
+  item.addEventListener("touchend",e=>{e.preventDefault();const idx=getStatsFocusItems().indexOf(item);if(idx<0)return;if(statsFocusIndex===idx){if(item.tagName==="BUTTON")item.click();else if(item.classList.contains("achievement-card")){const claimBtn=item.querySelector(".achievement-claim-btn");if(claimBtn)claimBtn.click()}}else{statsFocusIndex=idx;highlightStatsFocus()}},{passive:false});
+ });
+}
+function highlightStatsBack(){highlightStatsFocus()}
+function attachStatsBackInteractions(){attachStatsFocusInteractions()}
+function showProfileEditModal(){
+ const avatars=["🐍","🦊","🐯","🦁","🐸","🐼","👑","🔥","⭐","💎","🎮","🚀"];
+ const modal=document.createElement("div");modal.className="profile-modal";
+ modal.innerHTML=`<div class="profile-modal-content"><h2>ویرایش پروفایل</h2><label class="profile-label">نام بازیکن</label><input type="text" id="profileNameInput" class="profile-input" maxlength="15" placeholder="اسمت را وارد کن" /><label class="profile-label">آواتار</label><div class="avatar-grid" id="avatarGrid">${avatars.map(a=>`<button type="button" class="avatar-btn${save.profile.avatar===a?" selected":""}" data-avatar="${a}">${a}</button>`).join("")}</div><div class="profile-modal-buttons"><button class="primary" id="profileSaveBtn">ذخیره</button><button class="secondary" id="profileCancelBtn">انصراف</button></div></div>`;
+ document.body.appendChild(modal);
+ const nameInput=modal.querySelector("#profileNameInput");nameInput.value=save.profile.nickname||"";
+ let selectedAvatar=save.profile.avatar||"🐍",focusIndex=0;
+ const avatarBtns=modal.querySelectorAll(".avatar-btn"),saveBtn=modal.querySelector("#profileSaveBtn"),cancelBtn=modal.querySelector("#profileCancelBtn");
+ function highlightAvatar(){avatarBtns.forEach((b,i)=>b.classList.toggle("highlighted",i===focusIndex))}highlightAvatar();
+ avatarBtns.forEach((b,i)=>{b.addEventListener("click",()=>{selectedAvatar=b.dataset.avatar;avatarBtns.forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});b.addEventListener("mouseenter",()=>{focusIndex=i;highlightAvatar()});b.addEventListener("touchend",e=>{e.preventDefault();selectedAvatar=b.dataset.avatar;avatarBtns.forEach(x=>x.classList.remove("selected"));b.classList.add("selected");focusIndex=i;highlightAvatar()},{passive:false})});
+ saveBtn.addEventListener("click",()=>{const name=nameInput.value.trim().slice(0,15);save.profile.nickname=name||"مهمان";save.profile.avatar=selectedAvatar;persist();renderProfile();close()});cancelBtn.addEventListener("click",close);
+ function close(){modal.remove();document.removeEventListener("keydown",handler,true)}
+ function handler(e){const k=String(e.key||"").toLowerCase(),c=e.code||"";const isLeft=k==="arrowleft"||c==="KeyA"||k==="a",isRight=k==="arrowright"||c==="KeyD"||k==="d",isUp=k==="arrowup"||c==="KeyW"||k==="w",isDown=k==="arrowdown"||c==="KeyS"||k==="s",isEnter=k==="enter",isEsc=k==="escape";if(document.activeElement===nameInput&&isEnter){saveBtn.click();e.preventDefault();e.stopImmediatePropagation();return}if(isLeft){focusIndex=(focusIndex-1+avatarBtns.length)%avatarBtns.length;highlightAvatar();e.preventDefault();e.stopImmediatePropagation()}else if(isRight){focusIndex=(focusIndex+1)%avatarBtns.length;highlightAvatar();e.preventDefault();e.stopImmediatePropagation()}else if(isUp){focusIndex=(focusIndex-4+avatarBtns.length)%avatarBtns.length;highlightAvatar();e.preventDefault();e.stopImmediatePropagation()}else if(isDown){focusIndex=(focusIndex+4)%avatarBtns.length;highlightAvatar();e.preventDefault();e.stopImmediatePropagation()}else if(isEnter){avatarBtns[focusIndex].click();e.preventDefault();e.stopImmediatePropagation()}else if(isEsc){close();e.preventDefault();e.stopImmediatePropagation()}}
+ document.addEventListener("keydown",handler,true);
+}
 function highlightDifficulty(){const items=getDifficultyItems();items.forEach((el,i)=>el.classList.toggle("highlighted",i===difficultyIndex))}
 function getDifficultyItems(){return Array.from(document.querySelectorAll("#difficulty .difficulty button, #difficulty .back button"))}
 function attachDifficultyInteractions(){getDifficultyItems().forEach(item=>{if(item.dataset.navAttached)return;item.dataset.navAttached="1";item.addEventListener("mouseenter",()=>{difficultyIndex=getDifficultyItems().indexOf(item);highlightDifficulty()});item.addEventListener("touchend",e=>{e.preventDefault();const idx=getDifficultyItems().indexOf(item);if(difficultyIndex===idx)item.click();else{difficultyIndex=idx;highlightDifficulty()}},{passive:false})})}
@@ -280,7 +463,7 @@ function attachShopBackInteractions(){const backBtn=document.querySelector("#sho
 function highlightMapCard(){document.querySelectorAll(".map-card").forEach((c,i)=>c.classList.toggle("highlighted",i===mapMenuIndex))}
 function highlightMapFocus(){const cards=document.querySelectorAll(".map-card"),toolbar=getMapToolbarButtons();if(mapRow===0){cards.forEach((c,i)=>c.classList.toggle("highlighted",i===mapMenuIndex));toolbar.forEach(b=>b.classList.remove("highlighted"))}else{cards.forEach(c=>c.classList.remove("highlighted"));toolbar.forEach((b,i)=>b.classList.toggle("highlighted",i===toolbarIndex))}}
 function renderMaps(){$("mapCards").innerHTML="";CONFIG.maps.forEach(m=>{const card=document.createElement("article");card.className="card map-card";const help=document.createElement("button");help.className="map-help-btn";help.textContent="?";help.setAttribute("aria-label","توضیحات "+m.name);help.addEventListener("click",e=>{e.stopPropagation();showMapHelp(m)});help.addEventListener("touchend",e=>{e.preventDefault();e.stopPropagation();showMapHelp(m)},{passive:false});const c=document.createElement("canvas");c.className="preview";c.width=160;c.height=160;previewMap(c,m);const h=document.createElement("h3");h.textContent=m.name;const p=document.createElement("p");p.textContent=m.desc+` ${fa(m.cols)}×${fa(m.rows)} خانه`;const b=document.createElement("button");b.className="primary small";b.textContent="انتخاب و شروع";b.onclick=()=>{map=m;timerLength=0;timeLeft=0;hud();if(m.id==="ocean")showScreen("difficulty");else startRun()};card.append(help,c,h,p,b);card.addEventListener("mouseenter",()=>{mapRow=0;mapMenuIndex=CONFIG.maps.indexOf(m);highlightMapFocus()});card.addEventListener("touchend",e=>{if(e.target.closest(".map-help-btn"))return;e.preventDefault();const idx=CONFIG.maps.indexOf(m);if(mapMenuIndex===idx&&mapRow===0){b.click()}else{mapRow=0;mapMenuIndex=idx;highlightMapFocus()}},{passive:false});$("mapCards").append(card)});if(mapMenuIndex>=CONFIG.maps.length)mapMenuIndex=0;if(toolbarIndex>=getMapToolbarButtons().length)toolbarIndex=0;highlightMapCard();attachMapToolbarInteractions();highlightMapFocus()}
-function showPurchaseConfirm(skinObj){const modal=document.createElement("div");modal.className="purchase-modal";modal.innerHTML=`<div class="purchase-content"><h2>خرید ${skinObj.name}؟</h2><p>قیمت: 🍎 ${fa(skinObj.price)} (کیف پول شما: 🍎 ${fa(save.apples)})</p><div class="purchase-buttons"><button class="primary purchase-yes">بله</button><button class="secondary purchase-no">خیر</button></div></div>`;document.body.appendChild(modal);let confirmIndex=0;const yes=modal.querySelector(".purchase-yes"),no=modal.querySelector(".purchase-no"),btns=[yes,no];function highlight(){btns.forEach((b,i)=>b.classList.toggle("highlighted",i===confirmIndex))}highlight();yes.onclick=()=>{if(save.apples<skinObj.price){close();return}save.apples-=skinObj.price;save.owned.push(skinObj.id);save.skin=skinObj.id;persist();hud();close();renderSkins();$("shopNotice").textContent="اسکین خریداری شد."};no.onclick=()=>close();function close(){modal.remove();document.removeEventListener("keydown",handler,true)}function handler(e){const k=String(e.key||"").toLowerCase(),c=e.code||"";const isLeft=k==="arrowleft"||c==="KeyA"||k==="a",isRight=k==="arrowright"||c==="KeyD"||k==="d",isUp=k==="arrowup"||c==="KeyW"||k==="w",isDown=k==="arrowdown"||c==="KeyS"||k==="s",isEnter=k==="enter",isEsc=k==="escape";if(isLeft||isUp){confirmIndex=0;highlight();e.preventDefault();e.stopImmediatePropagation()}else if(isRight||isDown){confirmIndex=1;highlight();e.preventDefault();e.stopImmediatePropagation()}else if(isEnter){btns[confirmIndex].click();e.preventDefault();e.stopImmediatePropagation()}else if(isEsc){close();e.preventDefault();e.stopImmediatePropagation()}}document.addEventListener("keydown",handler,true);yes.addEventListener("mouseenter",()=>{confirmIndex=0;highlight()});no.addEventListener("mouseenter",()=>{confirmIndex=1;highlight()});[yes,no].forEach((b,i)=>b.addEventListener("touchend",e=>{e.preventDefault();if(confirmIndex===i){b.click()}else{confirmIndex=i;highlight()}},{passive:false}))}
+function showPurchaseConfirm(skinObj){const modal=document.createElement("div");modal.className="purchase-modal";modal.innerHTML=`<div class="purchase-content"><h2>خرید ${skinObj.name}؟</h2><p>قیمت: 🍎 ${fa(skinObj.price)} (کیف پول شما: 🍎 ${fa(save.apples)})</p><div class="purchase-buttons"><button class="primary purchase-yes">بله</button><button class="secondary purchase-no">خیر</button></div></div>`;document.body.appendChild(modal);let confirmIndex=0;const yes=modal.querySelector(".purchase-yes"),no=modal.querySelector(".purchase-no"),btns=[yes,no];function highlight(){btns.forEach((b,i)=>b.classList.toggle("highlighted",i===confirmIndex))}highlight();yes.onclick=()=>{if(save.apples<skinObj.price){close();return}save.apples-=skinObj.price;save.owned.push(skinObj.id);save.skin=skinObj.id;persist();hud();checkAchievements();close();renderSkins();$("shopNotice").textContent="اسکین خریداری شد."};no.onclick=()=>close();function close(){modal.remove();document.removeEventListener("keydown",handler,true)}function handler(e){const k=String(e.key||"").toLowerCase(),c=e.code||"";const isLeft=k==="arrowleft"||c==="KeyA"||k==="a",isRight=k==="arrowright"||c==="KeyD"||k==="d",isUp=k==="arrowup"||c==="KeyW"||k==="w",isDown=k==="arrowdown"||c==="KeyS"||k==="s",isEnter=k==="enter",isEsc=k==="escape";if(isLeft||isUp){confirmIndex=0;highlight();e.preventDefault();e.stopImmediatePropagation()}else if(isRight||isDown){confirmIndex=1;highlight();e.preventDefault();e.stopImmediatePropagation()}else if(isEnter){btns[confirmIndex].click();e.preventDefault();e.stopImmediatePropagation()}else if(isEsc){close();e.preventDefault();e.stopImmediatePropagation()}}document.addEventListener("keydown",handler,true);yes.addEventListener("mouseenter",()=>{confirmIndex=0;highlight()});no.addEventListener("mouseenter",()=>{confirmIndex=1;highlight()});[yes,no].forEach((b,i)=>b.addEventListener("touchend",e=>{e.preventDefault();if(confirmIndex===i){b.click()}else{confirmIndex=i;highlight()}},{passive:false}))}
 function highlightSkinCard(){const cards=document.querySelectorAll(".skin-card");const backBtn=document.querySelector("#shop .back button");const onBack=skinMenuIndex===CONFIG.skins.length;cards.forEach((c,i)=>c.classList.toggle("highlighted",!onBack&&i===skinMenuIndex));if(backBtn)backBtn.classList.toggle("highlighted",onBack);const current=onBack?backBtn:cards[skinMenuIndex];if(current&&current.scrollIntoView)current.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function renderSkins(){$("skins").innerHTML="";CONFIG.skins.forEach(s=>{const owned=save.owned.includes(s.id),card=document.createElement("article");card.className="card skin-card";const c=document.createElement("canvas");c.className="preview";c.width=120;c.height=90;const x=c.getContext("2d");x.fillStyle="#0b1525";x.fillRect(0,0,c.width,c.height);for(let i=0;i<4;i++){x.fillStyle=s.body;x.fillRect(12+i*24,35,20,20)}x.fillStyle=s.head;x.fillRect(84,35,20,20);const h=document.createElement("h3");h.textContent=s.name;const p=document.createElement("p");p.textContent=s.price?"قیمت: 🍎 "+fa(s.price):"رایگان";const b=document.createElement("button");b.className="primary small";if(owned){b.textContent=save.skin===s.id?"انتخاب‌شده ✓":"انتخاب اسکین";b.disabled=save.skin===s.id;b.onclick=()=>{save.skin=s.id;persist();renderSkins()}}else{b.textContent="خرید";b.disabled=save.apples<s.price;b.onclick=()=>showPurchaseConfirm(s)}card.append(c,h,p,b);card.addEventListener("mouseenter",()=>{skinMenuIndex=CONFIG.skins.indexOf(s);highlightSkinCard()});card.addEventListener("touchend",e=>{e.preventDefault();const idx=CONFIG.skins.indexOf(s);if(skinMenuIndex===idx){if(!b.disabled)b.click()}else{skinMenuIndex=idx;highlightSkinCard()}},{passive:false});$("skins").append(card)});if(skinMenuIndex>CONFIG.skins.length)skinMenuIndex=0;attachShopBackInteractions();highlightSkinCard()}
 function ensureAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audio=new AC();master=audio.createGain();master.gain.value=CONFIG.music.volume;master.connect(audio.destination)}if(audio.state==="suspended")audio.resume();return true}
@@ -298,7 +481,21 @@ if(k==="enter"){e.preventDefault();if(skinMenuIndex===CONFIG.skins.length){const
 }
 if($("stats").classList.contains("active")&&k==="escape"){e.preventDefault();showScreen("maps");return;}
 if($("stats").classList.contains("active")){
-if(isUp||isDown||isLeft||isRight||k==="enter"){e.preventDefault();statsBackFocused=true;highlightStatsBack();if(k==="enter"){const backBtn=document.querySelector("#stats .back button");if(backBtn)backBtn.click()}return;}
+if(isUp||isLeft){e.preventDefault();const items=getStatsFocusItems();statsFocusIndex=(statsFocusIndex-1+items.length)%items.length;highlightStatsFocus();return;}
+if(isDown||isRight){e.preventDefault();const items=getStatsFocusItems();statsFocusIndex=(statsFocusIndex+1)%items.length;highlightStatsFocus();return;}
+if(k==="enter"){
+ e.preventDefault();
+ const items=getStatsFocusItems();
+ const current=items[statsFocusIndex];
+ if(current){
+  if(current.id==="profileEditBtn"){current.click()}
+  else if(current.classList&&current.classList.contains("achievement-card")){
+   const claimBtn=current.querySelector(".achievement-claim-btn");
+   if(claimBtn)claimBtn.click();
+  }else{current.click()}
+ }
+ return;
+}
 }
 if($("difficulty").classList.contains("active")){
 const items=getDifficultyItems();
@@ -323,8 +520,43 @@ if(isUp||isDown||isLeft||isRight||isSpace||k==="escape")e.preventDefault();
 if(k==="escape"||isSpace){if(state==="playing")pauseGame();else if(state==="paused")resumeCountdown();return;}
 if(isUp)turn(keyDirs.arrowup);else if(isDown)turn(keyDirs.arrowdown);else if(isLeft)turn(keyDirs.arrowleft);else if(isRight)turn(keyDirs.arrowright);
 },{passive:false});
-document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};turn(dirs[b.dataset.dir])}));
-let touchStart=null;canvas.addEventListener("touchstart",e=>{if(!e.changedTouches.length)return;touchStart={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:false});canvas.addEventListener("touchmove",e=>{e.preventDefault()},{passive:false});canvas.addEventListener("touchend",e=>{e.preventDefault();if(!touchStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<CONFIG.swipeThreshold)return;if(Math.abs(dx)>Math.abs(dy))turn({x:dx>0?1:-1,y:0});else turn({x:0,y:dy>0?1:-1})},{passive:false});canvas.addEventListener("touchcancel",()=>touchStart=null,{passive:false});
+$("profileEditBtn").onclick=showProfileEditModal;
+updateRedDots();
+document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  const dirs = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
+  turn(dirs[b.dataset.dir]);
+}, { passive: false }));
+let touchStart = null;
+let swipeLocked = false;
+
+canvas.addEventListener("touchstart", e => {
+  if (!e.changedTouches.length) return;
+  touchStart = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+  swipeLocked = false;
+}, { passive: false });
+
+canvas.addEventListener("touchmove", e => {
+  e.preventDefault();
+  if (!touchStart || swipeLocked || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - touchStart.x;
+  const dy = e.changedTouches[0].clientY - touchStart.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < CONFIG.swipeThreshold) return;
+  swipeLocked = true;
+  if (Math.abs(dx) > Math.abs(dy)) turn({ x: dx > 0 ? 1 : -1, y: 0 });
+  else turn({ x: 0, y: dy > 0 ? 1 : -1 });
+}, { passive: false });
+
+canvas.addEventListener("touchend", e => {
+  e.preventDefault();
+  touchStart = null;
+  swipeLocked = false;
+}, { passive: false });
+
+canvas.addEventListener("touchcancel", () => {
+  touchStart = null;
+  swipeLocked = false;
+}, { passive: false });
 document.addEventListener("pointerdown",function first(){if(save.music)startMusic();document.removeEventListener("pointerdown",first)},{once:true});
 map=CONFIG.maps[0];hud();renderMaps();renderSkins();showScreen("maps");hud();
 </script></body></html>
