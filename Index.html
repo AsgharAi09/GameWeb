@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>بازی مار فارسی</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07111f">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#07111f;--panel:#111f32;--line:#2b4058;--text:#edf5ff;--muted:#aabbd0;--green:#70ffa0}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);overscroll-behavior:contain;font-family:'Vazirmatn','IRANSans','IRANSansX','Segoe UI',Tahoma,sans-serif}body{background:radial-gradient(ellipse at top,#18304a,#07111f 72%)}
@@ -845,4 +848,13 @@ canvas.addEventListener("touchcancel", () => {
 document.addEventListener("pointerdown",function first(){if(save.music)startMusic();document.removeEventListener("pointerdown",first)},{once:true});
 // تنظیمات صدا هنگام ensureAudio اعمال می‌شوند. بقیه تنظیمات در حین اجرا چک می‌شوند.
 initMenuParticles();map=CONFIG.maps[0];hud();renderMaps();renderSkins();showScreen("maps");hud();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW registration failed:', err));
+  });
+}
+</script>
+</body></html>
